@@ -2,7 +2,7 @@ theme: jekyll-theme-cayman
 
 show_downloads: 'true'
 github:
-  exe_path: /download/v0.1.0/Boules-0.1.0.exe
+  exe_path: /download/v0.2.0/Boules-0.2.0.exe
 
 t:
   en:
