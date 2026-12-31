@@ -1,5 +1,5 @@
 # Boules
-[![CircleCI](https://circleci.com/gh/jpatrzyk/boules.svg?style=svg&circle-token=71b29362cc58e7fbee87d105c9d84782a8bf05c9)](https://circleci.com/gh/jpatrzyk/boules)
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/R8kExuakMew7TJQFHgbjCy/ERMyWZU3dd4zFrMCTTmz7M/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/R8kExuakMew7TJQFHgbjCy/ERMyWZU3dd4zFrMCTTmz7M/tree/main)
 
 ## Getting started
 * Prerequisites: `Node.js` 22.22.1 or later and `yarn`
