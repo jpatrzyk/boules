@@ -13,7 +13,7 @@ export const LocaleChooser: React.FC = () => {
   const { i18n } = useTranslation();
 
   const changeLanguage = useCallback(
-    lng => {
+    (lng: string) => {
       i18n.changeLanguage(lng);
     },
     [i18n],

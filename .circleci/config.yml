@@ -28,7 +28,7 @@ aliases:
 defaults: &defaults
   working_directory: /home/circleci/boules
   docker:
-    - image: circleci/node:12.7.0-buster
+    - image: cimg/node:24.22
 
 version: 2
 jobs:
@@ -48,6 +48,7 @@ jobs:
     steps:
       - checkout
       - restore-cache: *root-restore-yarn-cache
+      - run: *root-yarn
       - run:
           name: build React app
           command: |
@@ -97,6 +98,7 @@ jobs:
     steps:
       - checkout
       - restore-cache: *root-restore-yarn-cache
+      - run: *root-yarn
       - attach_workspace:
           at: react-app
       - run:

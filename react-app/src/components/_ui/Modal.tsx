@@ -7,6 +7,7 @@ import './Modal.scss';
 interface Props {
   open: boolean;
   onRequestClose: () => void;
+  children?: React.ReactNode;
   title?: string;
   priority?: 'top' | 'default';
   focusElement?: HTMLElement | null;

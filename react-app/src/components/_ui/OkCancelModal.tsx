@@ -8,6 +8,7 @@ import './OkCancelModal.scss';
 
 interface Props {
   title: string;
+  children?: React.ReactNode;
   okLabel?: string;
   open: boolean;
   onOk: () => void;
