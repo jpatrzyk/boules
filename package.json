@@ -6,6 +6,12 @@
   "repository": "git@github.com:jpatrzyk/boules.git",
   "author": "Joanna Patrzyk",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "scripts": {
+    "prepare": "husky"
+  },
   "workspaces": {
     "packages": [
       "react-app",
@@ -13,27 +19,12 @@
     ]
   },
   "dependencies": {
-    "husky": "^4.2.3",
-    "lint-staged": "^10.0.8",
-    "prettier": "^1.19.1"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3"
   },
   "lint-staged": {
-    "app/**/*.{js,jsx,ts,tsx,json,css,md}": [
-      "prettier --write",
-      "git add"
-    ],
-    "electron/**/*.{js,jsx,ts,tsx,json,css,md}": [
-      "prettier --write",
-      "git add"
-    ],
-    ".*{js,jsx,ts,tsx,json,css,md}": [
-      "prettier --write",
-      "git add"
-    ]
-  }
+    "*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
+  },
+  "packageManager": "yarn@4.19.0"
 }

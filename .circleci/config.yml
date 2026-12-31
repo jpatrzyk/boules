@@ -1,20 +1,20 @@
 aliases:
   - &root-yarn |
-    yarn install --non-interactive --cache-folder /home/circleci/.cache/yarn
+    yarn install --immutable
 
   - &root-restore-yarn-cache
     keys:
-      - v1-yarn-{{ checksum "yarn.lock" }}-{{ arch }}
+      - v2-yarn-{{ checksum "yarn.lock" }}-{{ arch }}
       # Fallback in case checksum fails
-      - v1-yarn-
+      - v2-yarn-
 
   - &root-save-yarn-cache
     paths:
       - node_modules
       - electron-app/node_modules
       - react-app/node_modules
-      - /home/circleci/.cache/yarn
-    key: v1-yarn-{{ checksum "yarn.lock" }}-{{ arch }}
+      - /home/circleci/.yarn/berry/cache
+    key: v2-yarn-{{ checksum "yarn.lock" }}-{{ arch }}
 
   - &filter-only-master
     branches:
@@ -28,7 +28,7 @@ aliases:
 defaults: &defaults
   working_directory: /home/circleci/boules
   docker:
-    - image: circleci/node:12.7.0-buster
+    - image: cimg/node:24.22
 
 version: 2
 jobs:
@@ -48,16 +48,19 @@ jobs:
     steps:
       - checkout
       - restore-cache: *root-restore-yarn-cache
+      - run: *root-yarn
       - run:
           name: build React app
           command: |
             yarn workspace react-app build
+            yarn workspace react-app test:build
             mkdir react-app/en
             mv react-app/build/* react-app/en
       - run:
           name: build Polish version of React app
           command: |
             yarn workspace react-app build:pl
+            EXPECTED_LOCALE=pl yarn workspace react-app test:build
             mkdir react-app/pl
             mv react-app/build/* react-app/pl
       - persist_to_workspace:
@@ -97,6 +100,7 @@ jobs:
     steps:
       - checkout
       - restore-cache: *root-restore-yarn-cache
+      - run: *root-yarn
       - attach_workspace:
           at: react-app
       - run:

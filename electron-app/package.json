@@ -5,28 +5,23 @@
   "private": true,
   "scripts": {
     "start": "tsc && electron .",
-    "build": "webpack -p",
+    "build": "webpack --mode production",
+    "test:smoke": "node test/run-smoke.cjs",
     "package": "electron-builder build --dir --publish never",
     "package:pl": "electron-builder build --config electron-builder.pl.yml --dir --publish never",
     "dist": "electron-builder build",
     "dist:pl": "electron-builder build --config electron-builder.pl.yml"
   },
   "devDependencies": {
-    "@types/node": "^13.7.7",
-    "electron": "^8.0.2",
-    "electron-builder": "^22.3.2",
-    "ts-loader": "^6.2.1",
-    "typescript": "^3.8.3",
-    "webpack": "^4.41.6",
-    "webpack-cli": "^3.3.11"
-  },
-  "workspaces": {
-    "nohoist": [
-      "electron",
-      "electron/**"
-    ]
+    "@types/node": "^26.6.12",
+    "electron": "45.8.3",
+    "electron-builder": "^26.18.0",
+    "ts-loader": "^10.0.1",
+    "typescript": "^7.1.2",
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0"
   },
   "dependencies": {
-    "i18next": "^19.3.2"
+    "i18next": "^27.2.17"
   }
 }

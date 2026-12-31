@@ -1,6 +1,6 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import { act } from 'react-dom/test-utils';
+import { act } from 'react';
+import { createRoot, Root } from 'react-dom/client';
 
 import './locale/init';
 import { loadCurrentGame } from './utils/storage';
@@ -35,29 +35,52 @@ jest.mock('./utils/storage', () => ({
 
 describe('App', () => {
   let container: HTMLDivElement | null = null;
+  let root: Root | null = null;
   beforeEach(() => {
-    container = document.createElement('div');
-    document.body.appendChild(container);
+    const appContainer = document.createElement('div');
+    container = appContainer;
+    document.body.appendChild(appContainer);
+    root = createRoot(appContainer);
     jest.resetAllMocks();
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    if (root) {
+      const appRoot = root;
+      root = null;
+      await act(async () => {
+        appRoot.unmount();
+      });
+    }
     if (container) {
-      ReactDOM.unmountComponentAtNode(container);
       container.remove();
       container = null;
     }
   });
 
   it('renders without crashing', async () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const appRoot = root;
+    if (!appRoot) {
+      throw new Error('React root was not initialized');
+    }
+
     await act(async () => {
-      ReactDOM.render(<App />, container);
+      appRoot.render(<App />);
     });
+
+    expect(container?.querySelector('.App')).not.toBeNull();
+    expect(consoleError).not.toHaveBeenCalled();
   });
 
   it('calls loadCurrentGame on mount', async () => {
+    const appRoot = root;
+    if (!appRoot) {
+      throw new Error('React root was not initialized');
+    }
+
     await act(async () => {
-      ReactDOM.render(<App />, container);
+      appRoot.render(<App />);
     });
     expect(loadCurrentGame).toHaveBeenCalled();
   });

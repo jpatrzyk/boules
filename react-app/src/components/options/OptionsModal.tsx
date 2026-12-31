@@ -92,10 +92,13 @@ export const OptionsModal: React.FC<Props> = ({ open, initialValue, onSubmit, on
         <h4>{t('options.board_size')}</h4>
         <SegmentedControl options={sizesOptions} value={size} onChange={handleSizeChange} />
 
-        <Trans i18nKey="options.summary" parent="p">
-          With these settings, for <strong>{{ lineLength: DEFAULT_LINE_LENGTH }}-cell-long</strong>{' '}
-          row you will earn <strong>{{ estimatedScore }}</strong> points.
-        </Trans>
+        <Trans
+          i18nKey="options.summary"
+          parent="p"
+          values={{ lineLength: DEFAULT_LINE_LENGTH, estimatedScore }}
+          components={[<span />, <strong />]}
+          defaults="With these settings, for <1>{{lineLength}}-cell-long</1> row you will earn <1>{{estimatedScore}}</1> points."
+        />
       </div>
       <div className="OptionsModal-buttons">
         <Button label={t('global.cancel')} onClick={onCancel} />

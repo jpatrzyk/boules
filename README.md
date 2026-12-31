@@ -2,7 +2,7 @@
 [![CircleCI](https://circleci.com/gh/jpatrzyk/boules.svg?style=svg&circle-token=71b29362cc58e7fbee87d105c9d84782a8bf05c9)](https://circleci.com/gh/jpatrzyk/boules)
 
 ## Getting started
-* Prerequisites: `Node.js` and `yarn`
+* Prerequisites: `Node.js` 22.22.1 or later and `yarn`
 * `yarn install`
 
 ### Starting React App in devserver
@@ -10,6 +10,7 @@
 
 ### Starting Electron app
 * `yarn workspace electron-app start`
+* After a React production build, `yarn workspace electron-app test:smoke` verifies the renderer, settings dialog, and language switching in a hidden Electron window with an isolated temporary profile.
 
 ### Building React App for Production
 * `yarn workspace react-app build` or `yarn workspace react-app build:pl` for Polish version

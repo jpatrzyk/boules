@@ -1,3 +1,4 @@
+import 'core-js/actual/structured-clone';
 import 'fake-indexeddb/auto';
 
 import { BaseState } from 'model/state';

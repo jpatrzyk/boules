@@ -55,7 +55,8 @@ export const dbPromise = openDB<BoulesDB>('boules-1', 3, {
       // eslint-disable-next-line no-fallthrough
       case 2: {
         db.createObjectStore('currentGame');
-        const savedConditions = await (tx as IDBPTransaction).objectStore('gameConditions').getAll();
+        const savedConditions = await (tx as IDBPTransaction<unknown, string[], 'versionchange'>)
+          .objectStore('gameConditions').getAll();
         if (savedConditions.length) {
           await tx.objectStore('currentGame').put(savedConditions[0], CURRENT_GAME_KEY);
         }
