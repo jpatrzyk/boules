@@ -1,0 +1,160 @@
+name: CI
+
+on:
+  push:
+    branches-ignore:
+      - gh-pages
+  pull_request:
+    branches-ignore:
+      - gh-pages
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  YARN_CACHE_FOLDER: ${{ github.workspace }}/.yarn-cache
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.22"
+      - uses: actions/cache@v5
+        with:
+          path: |
+            node_modules
+            electron-app/node_modules
+            react-app/node_modules
+            ${{ env.YARN_CACHE_FOLDER }}
+          key: v2-yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: |
+            v2-yarn-${{ runner.os }}-
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Run React app tests
+        run: yarn workspace react-app test
+
+  build-react:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.22"
+      - uses: actions/cache@v5
+        with:
+          path: |
+            node_modules
+            electron-app/node_modules
+            react-app/node_modules
+            ${{ env.YARN_CACHE_FOLDER }}
+          key: v2-yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: |
+            v2-yarn-${{ runner.os }}-
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Build React app
+        run: |
+          yarn workspace react-app build
+          yarn workspace react-app test:build
+          mkdir -p react-app/en
+          mv react-app/build/* react-app/en
+      - name: Build Polish version of React app
+        run: |
+          yarn workspace react-app build:pl
+          EXPECTED_LOCALE=pl yarn workspace react-app test:build
+          mkdir -p react-app/pl
+          mv react-app/build/* react-app/pl
+      - uses: actions/upload-artifact@v7
+        with:
+          name: react-locales
+          path: |
+            react-app/en
+            react-app/pl
+
+  build-gh-pages:
+    needs: build-react
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: react-locales
+          path: react-app
+      - name: Checkout gh-pages
+        run: |
+          git checkout --orphan gh-pages
+          git rm -rf react-app electron-app package.json yarn.lock README.md .prettierrc .gitignore 2>/dev/null || true
+          if [ -d gh-pages ]; then
+            git mv gh-pages/* .
+          fi
+      - name: Configure git user
+        run: |
+          git config user.email "jpatrzyk@users.noreply.github.com"
+          git config user.name "Boules CI"
+      - name: Push bundled react app to gh-pages branch
+        run: |
+          git add react-app
+          git commit -m "GH Pages"
+          git push --set-upstream origin gh-pages --force
+
+  build-windows:
+    needs: build-react
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.22"
+      - uses: actions/cache@v5
+        with:
+          path: |
+            node_modules
+            electron-app/node_modules
+            react-app/node_modules
+            ${{ env.YARN_CACHE_FOLDER }}
+          key: v2-yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: |
+            v2-yarn-${{ runner.os }}-
+      - name: Install dependencies
+        run: yarn install --immutable
+      - uses: actions/download-artifact@v7
+        with:
+          name: react-locales
+          path: react-app
+      - name: Build distributable Windows app
+        run: |
+          mkdir -p react-app/build
+          mv react-app/en/* react-app/build
+          yarn workspace electron-app build
+          yarn workspace electron-app dist --win
+      - name: Build distributable Windows app (Polish version)
+        run: |
+          rm -rf react-app/build/*
+          mv react-app/pl/* react-app/build
+          yarn workspace electron-app build
+          yarn workspace electron-app dist:pl --win
+      - name: Collect Windows artifacts
+        run: |
+          mkdir -p artifacts
+          cp electron-app/release/*.exe artifacts/ 2>/dev/null || true
+          cp electron-app/release/*.zip artifacts/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-distributables
+          path: artifacts/
+          if-no-files-found: ignore
