@@ -10,6 +10,7 @@
 
 ### Starting Electron app
 * `yarn workspace electron-app start`
+* After a React production build, `yarn workspace electron-app test:smoke` verifies the renderer, settings dialog, and language switching in a hidden Electron window with an isolated temporary profile.
 
 ### Building React App for Production
 * `yarn workspace react-app build` or `yarn workspace react-app build:pl` for Polish version

@@ -1,4 +1,5 @@
-@import '../../styles/variables';
+@use 'sass:color';
+@use '../../styles/variables' as *;
 
 $icon-size: 2rem;
 
@@ -68,7 +69,7 @@ $icon-size: 2rem;
   &--default {
     border: thin solid $color-border-0;
     background-image: linear-gradient($color-background-1, $color-background-2);
-    color: lighten($color-text, 10%);
+    color: color.adjust($color-text, $lightness: 10%);
   }
 
   &.Button--disabled {
