@@ -1,0 +1,9 @@
+theme: jekyll-theme-cayman
+
+t:
+  en:
+    view_on_github: 'View on GitHub'
+    play_now: 'Play Now'
+  pl:
+    view_on_github: 'Zobacz na github.com'
+    play_now: 'Zagraj w przeglądarce'
