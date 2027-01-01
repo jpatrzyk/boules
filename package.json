@@ -21,6 +21,11 @@
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3"
   },
+  "resolutions": {
+    "jsdom": "^31.3",
+    "@types/jsdom": "^30",
+    "picomatch": "^4"
+  },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
   },
