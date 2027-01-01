@@ -1,7 +1,0 @@
-extends: 'electron-builder.yml'
-
-productName: 'Kulki'
-
-extraMetadata:
-  description: 'Prosta gra logiczna.'
-

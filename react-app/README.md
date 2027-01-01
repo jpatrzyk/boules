@@ -16,7 +16,7 @@ Checks application and test types without emitting files.
 
 ### `yarn workspace react-app build`
 
-Type-checks and builds the English production app in `build/`. Asset paths are relative so the same output works under a web subdirectory and in Electron. VitePWA generates the localized `manifest.json` and `service-worker.js` for offline use on HTTP(S); service workers are not registered in Electron's `file://` pages.
+Type-checks and builds the English production app in `build/`. Asset paths are relative so the same output works under a web subdirectory. VitePWA generates the localized `manifest.json` and `service-worker.js` for offline use on HTTP(S).
 
 Run `yarn workspace react-app test:build` afterward to verify localized metadata, relative assets, and offline precaching. After a Polish build, use `EXPECTED_LOCALE=pl yarn workspace react-app test:build`.
 
