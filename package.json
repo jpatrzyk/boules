@@ -2,20 +2,18 @@
   "name": "boules",
   "version": "0.2.0",
   "private": true,
-  "main": "electron-app/dist/main.bundle.js",
   "repository": "git@github.com:jpatrzyk/boules.git",
   "author": "Joanna Patrzyk",
   "license": "MIT",
   "engines": {
-    "node": ">=22.22.1"
+    "node": ">=24.22.0"
   },
   "scripts": {
     "prepare": "husky"
   },
   "workspaces": {
     "packages": [
-      "react-app",
-      "electron-app"
+      "react-app"
     ]
   },
   "dependencies": {

@@ -21,7 +21,7 @@ test('build metadata and install manifest use the requested locale', () => {
   }
 });
 
-test('production scripts and styles use existing relative assets for web and Electron', () => {
+test('production scripts and styles use existing relative assets for web', () => {
   const assets = [...html.matchAll(/(?:src|href)="([^\"]+\.(?:js|css))"/g)];
   assert.ok(assets.some(([, asset]) => asset.endsWith('.js')));
   assert.ok(assets.some(([, asset]) => asset.endsWith('.css')));
